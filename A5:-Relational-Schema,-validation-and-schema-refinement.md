@@ -1,15 +1,20 @@
 ## 1. Relational Schema
  
-> The Relational Schema includes the relation schemas, attributes, domains, primary keys, foreign keys and other integrity rules: UNIQUE, DEFAULT, NOT NULL, CHECK.
-> Relation schemas are specified in the compact notation:
+The Relational Schema includes the relation schemas, attributes, domains, primary keys, foreign keys and other integrity rules: UNIQUE, DEFAULT, NOT NULL, CHECK.
+
+Relation schemas are specified in the compact notation:
  
 | Relation reference | Relation Compact Notation                                            |
 | ------------------ | -------------------------------------------------------------------- |
-| R01                | Table1(__id__, attribute NN)                                         |
-| R02                | Table2(__id__, attribute → Table1 NN)                                |
-| R03                | Table3(__id1__, id2 → Table2, attribute UK NN)                       |
-| R04                | Table4((__id1__, __id2__) → Table3, id3, attribute CK attribute > 0) |
+| R01                | brand(__id__, name NN)                                               |
+| R02                | favorite(__id_user__ →  user, __id_product__ →  product)             |
+| R03                | model(__id__, name NN, __id_brand__ →  brand)                        |
+| R04                | order(__id__, status NN, address NN,contact NN, total_cost>0,payment_method NN, payment_date NN, delivery_date NN,id_user → user) |
  
+
+
+
+
  
 ## 2. Domains
  
