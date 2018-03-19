@@ -1,4 +1,4 @@
-# A1: Technology Store - Tech4U
+
 
 Este projeto tem como objetivo desenvolver software de forma a implementar uma loja online. Esta loja irá comercializar tecnologia, nomeadamente computadores, componentes, periféricos, armazenamento, etc.
 
