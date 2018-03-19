@@ -11,7 +11,7 @@ Os atores e as respetivas descrições da Loja de Tecnologia Online podem ser en
 |Visitante |  Utilizador não autenticado, pode registar-se ou autenticar-se no sistema. | n/a |
 |Cliente |  Utilizador autenticado, pode consultar os produtos disponíveis para venda, gerir a sua lista de favoritos, proceder à compra de um produto, consultar o seu histórico de compras, comentar e pontuar um artigo do catálogo.| phruta2000 |
 |Administrador |  Utilizador autenticado, que pode alterar os preços dos produtos, adicionar novos artigos ao inventário e gerir os comentários dos utilizadores | admin |
-|API’s | API externas que podem ser usadas para efetuar o pagamento da compra. | PayPal |
+|Google API’s | API externa que podem ser usada para o sistema de autenticação | Google|
 
 Tabela 1: Descrição dos Atores
 
@@ -25,6 +25,8 @@ Para a Loja de Tecnologia Online devem ser considerados os casos de utilização
 |:----------:|:-------------:|:-------------:|:------|
 |US01 | Log in  | alta |Como Visitante, eu quero autenticar-me no sistema, para poder aceder a informação privilegiada. |
 |US02 | Registar  | alta |Como Visitante, eu quero registar-me, para poder autenticar-me no sistema.  |
+|US03 | Login com conta Google  | alta |Como Visitante, eu quero autenticar-me no sistema utilizando a minha conta Google, para poder aceder a informação privilegiada. |
+|US04 | Registar com conta Google| alta |Como Visitante, eu quero registar-me com uma conta Google existente, para poder autenticar-me no sistema.  |
  
 Tabela 2: Casos de Utilização do Visitante
 
@@ -56,6 +58,7 @@ Tabela 3: Casos de Utilização do Utilizador
 |US27 | Avaliar | alta |Como Cliente, eu quero avaliar um artigo, de forma a poder classificá-lo.|
 |US28 | Perfil   | alta |Como Cliente, eu quero mudar a minha informação, de forma a mantê-la atualizada.|
 |US29 | Histórico  | alta |Como cliente, e quero consultar meu histórico, de forma a saber que artigos comprei.|
+|US30 | LogOut| alta |Como Cliente, eu quero sair da minha conta, de modo a deixar de ter acesso a informação privilegiada.|
 
  Tabela 4: Casos de Utilização do Cliente
 ### 2.4. Administrador
@@ -68,6 +71,8 @@ Tabela 3: Casos de Utilização do Utilizador
 |US34 | Histórico  | média  |Como Administrador, eu quero ter acesso ao histórico de compras dos clientes.|
 |US35 | Banir utilizador | baixa |Como Administrador, eu quero poder banir um cliente por má conduta.|
 |US36 | Remover comentário  | baixa |Como Administrador, eu quero poder remover um dado comentário num produto feito por um utilizador.|
+|US37 | Readmitir utilizador | baixa |Como Administrador, eu quero voltar a aceitar um utilizador que tinha sido banido previamente.|
+|US38 | Aviso de má conduta  | baixa |Como Administrador, eu quero avisar um utilizador da sua má conduta.|
  
  Tabela 5: Casos de Utilização do Administrador
 
@@ -83,6 +88,8 @@ As regras de negócio definem ou restringem um aspecto do negócio, com a inten�
 |:----------:|:-------------:|:------|
 |BR01 | Validação da compra |Uma compra só deve ser validada após os dados relativos ao pagamento serem verificados|
 |BR02 | Notificação de disponibilidade |Quando um produto não se encontra imediatamente disponível o cliente pode ativar as notificações para ser avisado quando o produto estiver novamente disponível|
+|BR03 | Banir um utilizador |Para banir um utilizador, este deve primeiro receber um aviso de má conduta. Caso se volte a repetir uma situação de má conduta é que o administrador pode banir. Comentários ofensivos  e conflitos com outros utilizadores são exemplos de má conduta.|
+|BR04 | Readmitir um utilizador |Para readmitir um utilizador, deve ser provado que o utilizador em questão foi banido injustamente. Estas questões ficam inteiramente ao critério do administrador.|
 
 Tabela 7: Regras do negócio
  
@@ -98,7 +105,7 @@ Os requisitos técnicos estão preocupados com os aspectos técnicos que o siste
 |TR04 | Desempenho |O sistema deve ser potenciado para dar sempre resposta no menor tempo possível|
 |TR05 | Aplicação Web |O sistema deve ser implementado como um aplicativo Web com páginas dinâmicas|
 |TR06 | Portabilidade |O sistema do lado do servidor deve funcionar em várias plataformas|
-|TR07 | Base de Dados |O sistema de gerenciamento de base de dados a usar será SQLite |
+|TR07 | Base de Dados |O sistema de gerenciamento de base de dados a usar será PostgreSQL 9.4 |
 |TR08 | Segurança |O sistema deve proteger as informações do acesso não autorizado através do uso de um sistema de autenticação e verificação|
 |TR09 | Robustez |O sistema deve estar preparado para lidar com erros durante a execução|
 |TR10 | Escalabilidade |O sistema deve estar preparado para lidar com o crescimento do número de usuários e suas ações|
@@ -108,4 +115,7 @@ Tabela 7: Requisitos técnicos
 
 ### A1.3. Restrições
 
-Não existem restrições que nos limitem em termos de liberdade na procura de uma solução.
+| Identificador   | Nome |     Descrição      |
+|:----------:|:-------------:|:------|
+|C01 | Data de entrega |O projeto deve estar completamente funcional antes da data de entrega.|
+
