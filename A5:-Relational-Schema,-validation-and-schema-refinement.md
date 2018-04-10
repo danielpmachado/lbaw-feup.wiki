@@ -47,7 +47,7 @@ The specification of additional domains can also be made in a compact form, usin
 | **Normal Form** | BCNF           |
  
 | **Table R03**                             ||
-| ----------------------------------------- ||
+| ----------------------------------------- |--|
 | **Keys**: { id1 }, { attribute }          ||
 | **Functional Dependencies**               ||
 | FD0301          | {id1} → {id2, attribute} |
@@ -55,7 +55,7 @@ The specification of additional domains can also be made in a compact form, usin
 | **Normal Form** | BCNF                     |
  
 | **Table R04**                                   ||
-| ----------------------------------------------- ||
+| ----------------------------------------------- |-|
 | **Keys**: { id1, id2 }                          ||
 | **Functional Dependencies**                     ||
 | FD0401          | {id1, id2} → {id3, attribute}  |
