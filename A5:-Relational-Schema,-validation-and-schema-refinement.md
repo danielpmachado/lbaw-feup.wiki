@@ -30,10 +30,12 @@ The specification of additional domains can also be made in a compact form, usin
  
 > To validate the Relational Schema obtained from the Conceptual Model, all functional dependencies are identified and the normalization of all relation schemas is accomplished. Should it be necessary, in case the scheme is not in the Boyce–Codd Normal Form (BCNF), the relational schema is refined using normalization.
  
-| **Table R01**                   ||
-| ------------------------------- ||
-| **Keys**: { id }                ||
-| **Functional Dependencies**     ||
+
+
+| **Table R01**                | |
+| --  |--|
+| **Keys**: { id }               |  |
+| **Functional Dependencies**    | |
 | FD0101          | id → attribute |
 | **Normal Form** | BCNF           |
  
