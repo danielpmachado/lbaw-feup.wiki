@@ -68,6 +68,28 @@ To validate the Relational Schema obtained from the Conceptual Model, all functi
 | FD0401          | {id} -> {status, address,contact, total_cost,payment_method, payment_date, delivery_date, id_user} |
 | **Normal Form** | BCNF                           |
  
+| **Table R05**            (payment)                ||
+|- |-|
+| **Keys**: { id, id_order}                          ||
+| **Functional Dependencies**                     ||
+| FD0501          | {id, id_order} -> {method, amount, date}|
+| **Normal Form** | BCNF                           |
+
+| **Table R06**            (product)                ||
+|- |-|
+| **Keys**: {id}                         ||
+| **Functional Dependencies**                     ||
+| FD0601          | {id} -> {name, description, stock, price, model_id}|
+| **Normal Form** | BCNF                           |
+
+
+| **Table R07**            (product_category)                ||
+|- |-|
+| **Keys**: {id}                         ||
+| **Functional Dependencies**                     ||
+| FD0601          | {id} -> {name}|
+| **Normal Form** | BCNF                           |
+
 > If necessary, description of the changes necessary to convert the schema to BCNF.
 > Justification of the BCNF.
  
