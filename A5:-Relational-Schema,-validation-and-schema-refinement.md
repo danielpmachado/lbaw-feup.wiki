@@ -90,6 +90,13 @@ To validate the Relational Schema obtained from the Conceptual Model, all functi
 | FD0601          | {id} -> {name}|
 | **Normal Form** | BCNF                           |
 
+| **Table R08**     (product_order)   ||
+|- |-|
+| **Keys**: {id_product, id_order}  ||
+| **Functional Dependencies**                     ||
+| none|
+| **Normal Form** | BCNF                           |
+
 > If necessary, description of the changes necessary to convert the schema to BCNF.
 > Justification of the BCNF.
  
