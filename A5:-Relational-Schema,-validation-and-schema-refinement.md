@@ -148,8 +148,7 @@ To validate the Relational Schema obtained from the Conceptual Model, all functi
 | (none)|
 | **Normal Form** | BCNF                           |
 
-> If necessary, description of the changes necessary to convert the schema to BCNF.
-> Justification of the BCNF.
+https://github.com/dolfander/LBAW-53/blob/master/database/dump.sql
  
 ## 4. SQL Code
  
