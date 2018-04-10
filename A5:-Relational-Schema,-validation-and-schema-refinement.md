@@ -386,8 +386,3 @@ ALTER TABLE ONLY single_featured_product
 
 ```
 
-GROUP1753, 12/03/2018
-Daniel Pereira Machado - up201506365@fe.up.pt
-David Rafael Silva Falcão - up201506571@fe.up.pt 
-José Pedro Dias de Almeida Machado - up201504779@fe.up.pt
-Sofia Catarina Bahamonde Alves - up201504570@fe.up.pt
