@@ -308,81 +308,81 @@ ALTER TABLE ONLY product
    ADD CONSTRAINT product_name UNIQUE (name);
 
 ALTER TABLE ONLY history_product
-ADD CONSTRAINT history_product_pkey PRIMARY KEY (id);
+   ADD CONSTRAINT history_product_pkey PRIMARY KEY (id);
 
 ALTER TABLE ONLY product_category
-ADD CONSTRAINT product_category_pkey PRIMARY KEY (id);
+   ADD CONSTRAINT product_category_pkey PRIMARY KEY (id);
 
 ALTER TABLE ONLY featured_product
-ADD CONSTRAINT featured_product_pkey PRIMARY KEY (id);
+   ADD CONSTRAINT featured_product_pkey PRIMARY KEY (id);
 
 ALTER TABLE ONLY product_order
-ADD CONSTRAINT product_order_pkey PRIMARY KEY (id_product,id_order);
+   ADD CONSTRAINT product_order_pkey PRIMARY KEY (id_product,id_order);
 
 ALTER TABLE ONLY review
-ADD CONSTRAINT review_pkey PRIMARY KEY (id);
+   ADD CONSTRAINT review_pkey PRIMARY KEY (id);
 
 ALTER TABLE ONLY single_category
-ADD CONSTRAINT single_category_pkey PRIMARY KEY (id_product, id_product_category);
+   ADD CONSTRAINT single_category_pkey PRIMARY KEY (id_product, id_product_category);
 
 ALTER TABLE ONLY "user"
-ADD CONSTRAINT user_pkey PRIMARY KEY (id);
+   ADD CONSTRAINT user_pkey PRIMARY KEY (id);
 
 ALTER TABLE ONLY "user"
-ADD CONSTRAINT user_email_key UNIQUE (email);
+   ADD CONSTRAINT user_email_key UNIQUE (email);
 
 ALTER TABLE ONLY single_featured_product
-ADD CONSTRAINT single_featured_product_pkey PRIMARY KEY (id_product, id_featured_product);
+   ADD CONSTRAINT single_featured_product_pkey PRIMARY KEY (id_product, id_featured_product);
 
 -- Foreign Keys
 
 ALTER TABLE ONLY favorite
-ADD CONSTRAINT favorite_id_user_fkey FOREIGN KEY (id_user) REFERENCES "user"(id) ON UPDATE CASCADE;
+   ADD CONSTRAINT favorite_id_user_fkey FOREIGN KEY (id_user) REFERENCES "user"(id) ON UPDATE CASCADE;
 
 ALTER TABLE ONLY favorite
-ADD CONSTRAINT favorite_id_product_fkey FOREIGN KEY (id_product) REFERENCES product(id) ON UPDATE CASCADE;
+   ADD CONSTRAINT favorite_id_product_fkey FOREIGN KEY (id_product) REFERENCES product(id) ON UPDATE CASCADE;
 
 ALTER TABLE ONLY model
-ADD CONSTRAINT model_id_brand_fkey FOREIGN KEY (id_brand) REFERENCES brand(id) ON UPDATE CASCADE;
+   ADD CONSTRAINT model_id_brand_fkey FOREIGN KEY (id_brand) REFERENCES brand(id) ON UPDATE CASCADE;
 
 ALTER TABLE ONLY "order"
-ADD CONSTRAINT order_id_user_fkey FOREIGN KEY (id_user) REFERENCES "user"(id) ON UPDATE CASCADE;
+   ADD CONSTRAINT order_id_user_fkey FOREIGN KEY (id_user) REFERENCES "user"(id) ON UPDATE CASCADE;
 
 ALTER TABLE ONLY payment
-ADD CONSTRAINT payment_id_order_fkey FOREIGN KEY (id_order) REFERENCES "order"(id) ON UPDATE CASCADE;
+   ADD CONSTRAINT payment_id_order_fkey FOREIGN KEY (id_order) REFERENCES "order"(id) ON UPDATE CASCADE;
 
 ALTER TABLE ONLY product
-ADD CONSTRAINT product_id_model_fkey FOREIGN KEY (id_model) REFERENCES model(id) ON UPDATE CASCADE;
+   ADD CONSTRAINT product_id_model_fkey FOREIGN KEY (id_model) REFERENCES model(id) ON UPDATE CASCADE;
 
 ALTER TABLE ONLY product_order
-ADD CONSTRAINT product_order_id_product_fkey FOREIGN KEY (id_product) REFERENCES product(id) ON UPDATE CASCADE;
+   ADD CONSTRAINT product_order_id_product_fkey FOREIGN KEY (id_product) REFERENCES product(id) ON UPDATE CASCADE;
 
 ALTER TABLE ONLY product_order
-ADD CONSTRAINT product_order_id_order_fkey FOREIGN KEY (id_order) REFERENCES "order"(id) ON UPDATE CASCADE;
+   ADD CONSTRAINT product_order_id_order_fkey FOREIGN KEY (id_order) REFERENCES "order"(id) ON UPDATE CASCADE;
 
 ALTER TABLE ONLY review
-ADD CONSTRAINT review_id_user_fkey FOREIGN KEY (id_user) REFERENCES "user"(id) ON UPDATE CASCADE;
+   ADD CONSTRAINT review_id_user_fkey FOREIGN KEY (id_user) REFERENCES "user"(id) ON UPDATE CASCADE;
 
 ALTER TABLE ONLY review
-ADD CONSTRAINT review_id_product_fkey FOREIGN KEY (id_product) REFERENCES product(id) ON UPDATE CASCADE;
+   ADD CONSTRAINT review_id_product_fkey FOREIGN KEY (id_product) REFERENCES product(id) ON UPDATE CASCADE;
 
 ALTER TABLE ONLY single_category
-ADD CONSTRAINT single_category_id_product_fkey FOREIGN KEY (id_product) REFERENCES product(id) ON UPDATE CASCADE;
+   ADD CONSTRAINT single_category_id_product_fkey FOREIGN KEY (id_product) REFERENCES product(id) ON UPDATE CASCADE;
 
 ALTER TABLE ONLY single_category
-ADD CONSTRAINT single_category_id_product_category_fkey FOREIGN KEY (id_product_category) REFERENCES product_category(id) ON UPDATE CASCADE;
+   ADD CONSTRAINT single_category_id_product_category_fkey FOREIGN KEY (id_product_category) REFERENCES product_category(id) ON UPDATE CASCADE;
 
 ALTER TABLE ONLY single_history_product
-ADD CONSTRAINT single_history_product_id_history_product_fkey FOREIGN KEY (id_history_product) REFERENCES history_product(id) ON UPDATE CASCADE;
+   ADD CONSTRAINT single_history_product_id_history_product_fkey FOREIGN KEY (id_history_product) REFERENCES history_product(id) ON UPDATE CASCADE;
 
 ALTER TABLE ONLY single_history_product
-ADD CONSTRAINT single_history_product_id_product_fkey FOREIGN KEY (id_product) REFERENCES product(id) ON UPDATE CASCADE;
+   ADD CONSTRAINT single_history_product_id_product_fkey FOREIGN KEY (id_product) REFERENCES product(id) ON UPDATE CASCADE;
 
 ALTER TABLE ONLY single_featured_product
-ADD CONSTRAINT single_featured_product_id_product_fkey FOREIGN KEY (id_product) REFERENCES product(id) ON UPDATE CASCADE;
+   ADD CONSTRAINT single_featured_product_id_product_fkey FOREIGN KEY (id_product) REFERENCES product(id) ON UPDATE CASCADE;
 
 ALTER TABLE ONLY single_featured_product
-ADD CONSTRAINT single_featured_product_id__featured_product_fkey FOREIGN KEY (id_featured_product) REFERENCES featured_product(id) ON UPDATE CASCADE;
+   ADD CONSTRAINT single_featured_product_id__featured_product_fkey FOREIGN KEY (id_featured_product) REFERENCES featured_product(id) ON UPDATE CASCADE;
 
 ```
 
