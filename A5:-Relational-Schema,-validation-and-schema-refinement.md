@@ -11,11 +11,13 @@ Relation schemas are specified in the compact notation:
 | R03                | model(__id__, name NN, __id_brand__ →  brand)                        |
 | R04                | order(__id__, status NN, address NN,contact NN, total_cost>0,payment_method NN, payment_date NN, delivery_date NN,id_user → user) |
 | R05                | payment(__id__, __id_order__ →  order, amount, date)                 |
-| R06                | product(__id__, name UK NN,description NN, stock >=0,  price> 0, __model_id__ →  model)                 |
+| R06                | product(__id__, name UK NN,description NN, stock >=0,  price> 0, model_id →  model)                 |
 | R07                | product_category(__id__, name NN)                                    |
 | R08                | favorite(__id_product__ →  product, __id_order__ →  order)           |
+| R09                | review(__id__, score, comment NN, date NN,id_product→  product, id_order →  order)     |
+| R10                | single_category(__id_product__ →  product, __id_product_category__ →  product_category)     |
 
-
+single_category(id_product->product,id_product_category->product_category)
 
 
  
