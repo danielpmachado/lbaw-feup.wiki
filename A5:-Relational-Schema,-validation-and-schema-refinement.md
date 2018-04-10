@@ -87,14 +87,65 @@ To validate the Relational Schema obtained from the Conceptual Model, all functi
 |- |-|
 | **Keys**: {id}                         ||
 | **Functional Dependencies**                     ||
-| FD0601          | {id} -> {name}|
+| FD0701          | {id} -> {name}|
 | **Normal Form** | BCNF                           |
 
 | **Table R08**     (product_order)   ||
 |- |-|
 | **Keys**: {id_product, id_order}  ||
 | **Functional Dependencies**                     ||
-| none|
+| (none)|
+| **Normal Form** | BCNF                           |
+
+| **Table R09**    (review)      ||
+|- |-|
+| **Keys**: {id}                         ||
+| **Functional Dependencies**                     ||
+| FD0901          | {id} -> {score, comment, date, product_id, user_id}|
+| **Normal Form** | BCNF                           |
+
+| **Table R10**    (single_category)      ||
+|- |-|
+| **Keys**: {id_product, id_product_category}     ||
+| **Functional Dependencies**                     ||
+| (none)|
+| **Normal Form** | BCNF                           |
+
+| **Table R11**    (user)      ||
+|- |-|
+| **Keys**: {id, email, username}       ||
+| **Functional Dependencies**                     ||
+| FD01101          |{id} -> {email, name, username, password, address, city, premissions}|
+| FD01102          |{email} -> {id, name, username, password, address, city, premissions}|
+| FD01103          |{username} -> {id, email, name, password, address, city, premissions}|
+| **Normal Form** | BCNF                           |
+
+| **Table R12**    (history_product)      ||
+|- |-|
+| **Keys**: {id}                         ||
+| **Functional Dependencies**                     ||
+| FD01201          | {id} -> {date, description, price}|
+| **Normal Form** | BCNF                           |
+
+| **Table R13**    (single_history_product)      ||
+|- |-|
+| **Keys**: {id_history_product, id_product} ||
+| **Functional Dependencies**                     ||
+| (none)|
+| **Normal Form** | BCNF                           |
+
+| **Table R14**    (featured_product)      ||
+|- |-|
+| **Keys**: {id} ||
+| **Functional Dependencies**                     ||
+| FD1401|{id} -> {date}|
+| **Normal Form** | BCNF                           |
+
+| **Table R15**    (single_featured_product)      ||
+|- |-|
+| **Keys**: {id_product, id_featured_product}     ||
+| **Functional Dependencies**                     ||
+| (none)|
 | **Normal Form** | BCNF                           |
 
 > If necessary, description of the changes necessary to convert the schema to BCNF.
