@@ -36,37 +36,36 @@ The specification of additional domains can also be made in a compact form, usin
  
 ## 3. Functional Dependencies and schema validation
  
-> To validate the Relational Schema obtained from the Conceptual Model, all functional dependencies are identified and the normalization of all relation schemas is accomplished. Should it be necessary, in case the scheme is not in the Boyce–Codd Normal Form (BCNF), the relational schema is refined using normalization.
+To validate the Relational Schema obtained from the Conceptual Model, all functional dependencies are identified and the normalization of all relation schemas is accomplished. Should it be necessary, in case the scheme is not in the Boyce–Codd Normal Form (BCNF), the relational schema is refined using normalization.
 
 
 
-| **Table R01**                | |
+| **Table R01**   (brand)        | |
 | --  |--|
 | **Keys**: { id }               |  |
 | **Functional Dependencies**    | |
 | FD0101          | id → attribute |
 | **Normal Form** | BCNF           |
  
-| **Table R02**                   ||
-| ------------------------------- |--|
-| **Keys**: { id }                ||
+| **Table R02**    (favorite)    | |
+| ----------------------------- |--|
+| **Keys**: {id_user, id_product} ||
 | **Functional Dependencies**     ||
-| FD0201          | id → attribute |
+| none                            ||
 | **Normal Form** | BCNF           |
  
-| **Table R03**                             ||
-| ----------------------------------------- |--|
-| **Keys**: { id1 }, { attribute }          ||
+| **Table R03**     (model)                 ||
+| ---------------------------------------  |-|
+| **Keys**: { id }                          ||
 | **Functional Dependencies**               ||
-| FD0301          | {id1} → {id2, attribute} |
-| FD0302          | {attribute} → {id1, id2} |
+| FD0301          | {id} -> {name, brand_id} |
 | **Normal Form** | BCNF                     |
  
-| **Table R04**                                   ||
+| **Table R04**            (order)                ||
 |- |-|
-| **Keys**: { id1, id2 }                          ||
+| **Keys**: { id}                          ||
 | **Functional Dependencies**                     ||
-| FD0401          | {id1, id2} → {id3, attribute}  |
+| FD0401          | {id} -> {status, address,contact, total_cost,payment_method, payment_date, delivery_date, id_user} |
 | **Normal Form** | BCNF                           |
  
 > If necessary, description of the changes necessary to convert the schema to BCNF.
