@@ -32,7 +32,6 @@ A study of the predicted system load (database load), organized in subsections.
 > Most important queries (SELECT) and their frequency.
  
 | Query reference   | SELECT01                               |
-| ----------------- | -------------------------------------- |
 | Query description | One sentence describing the query goal |
 | Query frequency   | magnitude per time                     |
 | ----------------- | -------------------------------------- |
