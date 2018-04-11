@@ -104,15 +104,81 @@ SELECT order.status, order.address, order.contact, order.total_cost,
  
 ### 1.3. Frequent Updates
  
-> Most important updates (INSERT, UPDATE, DELETE) and their frequency.
- 
-| Query reference   | UPDATE01                               |
-| Query description | One sentence describing the query goal |
-| Query frequency   | magnitude per time                     |
+ |||
 | ----------------- | -------------------------------------- |
-| SQL code                                                   |
+| Query reference   | UPDATE01                  |
+| Query description | Update user information            |
+| Query frequency   | hundreads per month                |
+```sql
+UPDATE "user"
+  SET email = $email, name = $email, address = $address, city = $city
+  WHERE id = $id;
+```          
+
+ |||
+| ----------------- | -------------------------------------- |
+| Query reference   | UPDATE02                  |
+| Query description | Update review           |
+| Query frequency   | dozens per month               |
+```sql
+UPDATE review
+  SET score = $score, comment = $comment, date = $date
+  WHERE id = $id;
+```                                         
  
+
+ |||
+| ----------------- | -------------------------------------- |
+| Query reference   | UPDATE03                 |
+| Query description | Update product           |
+| Query frequency   | dozens per month               |
+```sql
+UPDATE product
+  SET price = $price, stock= $stock, description = $description
+  WHERE id = $id;
+```      
  
+ |||
+| ----------------- | -------------------------------------- |
+| Query reference   | INSERT01                 |
+| Query description | New user registered          |
+| Query frequency   | dozens per month               |
+```sql
+INSERT INTO "user" (email, name, password, address, city, permissions) 
+  VALUES ($email, $name, $password, $address, $city, $permissions);
+```      
+
+ |||
+| ----------------- | -------------------------------------- |
+| Query reference   | INSERT02                 |
+| Query description | Create a new product      |
+| Query frequency   | dozens per month               |
+```sql
+INSERT INTO product (name, description, stock, price, model_id) 
+  VALUES ($name, $description, $stock, $stock, $model_id);
+```      
+
+ |||
+| ----------------- | -------------------------------------- |
+| Query reference   | INSERT03                 |
+| Query description | Create a new review      |
+| Query frequency   | dozens per month               |
+```sql
+INSERT INTO review (id_user, id_product, "date", comment, score) 
+  VALUES ($id_user, $id_product, $commentDate, $comment, $score);
+```      
+
+ |||
+| ----------------- | -------------------------------------- |
+| Query reference   | INSERT04                 |
+| Query description | Create a new brand     |
+| Query frequency   | dozens per month               |
+```sql
+INSERT INTO brand(name) 
+  VALUES ($name);
+```     
+
+
 ## 2. Proposed Indices
  
 ### 2.1. Performance Indices
