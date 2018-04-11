@@ -34,7 +34,11 @@ A study of the predicted system load (database load), organized in subsections.
 | Query reference   | SELECT01                               |
 | Query description | One sentence describing the query goal |
 | Query frequency   | magnitude per time                     |
-| ----------------- | -------------------------------------- |
+```sql
+SELECT name, email, address, city 
+  FROM "user" 
+  WHERE "user".id = $userId;
+```
 
  
  
