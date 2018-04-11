@@ -45,8 +45,19 @@ Endpoints of Module Authentication and Personal Profile
 * R109: Password Reset Action /password/reset
 * R110: Home Page
 
- 
-### 3.2 Module 2
+### R101: Login Action
+
+
+
+
+
+
+
+
+
+
+
+
  
 ## 4. JSON/XML Types
  
