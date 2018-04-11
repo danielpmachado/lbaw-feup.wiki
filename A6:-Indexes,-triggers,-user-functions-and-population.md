@@ -203,7 +203,8 @@ DELETE FROM product
  
 ### 2.1. Performance Indices
 
- 
+|||
+| --------------- | -------------------------------------- |
 | Index reference | IDX01                                  |
 | Related queries | SELECT01                               |
 | Index relation  | user    |
@@ -223,6 +224,7 @@ DELETE FROM product
  
 > The system being developed must provide full-text search features supported by PostgreSQL. Thus, it is necessary to specify the fields where full-text search will be available and the associated setup, namely all necessary configurations, indexes definitions and other relevant details.
  
+| --------------- | -------------------------------------- |
 | Index reference | IDX01                                  |
 | Related queries | SELECT01, ...                          |
 | Index relation  | Relation where the index is applied    |
