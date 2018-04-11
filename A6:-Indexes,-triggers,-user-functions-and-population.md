@@ -217,35 +217,107 @@ DELETE FROM product
 DELETE FROM product 
   WHERE id = $id;
 ```   
+
+|||
+| --------------- | -------------------------------------- |
+| Index reference | IDX02                                  |
+| Related queries | SELECT06                              |
+| Index relation  | order|
+| Index attribute | delivery_date|
+| Index type      | B-tree|
+| Cardinality     | Medium|
+| Clustering      | Yes|
+| Justification   | To allow searching items by delivery range faster; It's clustered to allow for quick range queries; cardinality is medium.   |
+```sql
+CREATE INDEX order_delivery_date ON “order” USING btree (delivery_date);
+```  
  
  
 ### 2.2. Full-text Search Indices 
- 
-> The system being developed must provide full-text search features supported by PostgreSQL. Thus, it is necessary to specify the fields where full-text search will be available and the associated setup, namely all necessary configurations, indexes definitions and other relevant details.
- 
+
+|||
 | --------------- | -------------------------------------- |
-| Index reference | IDX01                                  |
-| Related queries | SELECT01, ...                          |
-| Index relation  | Relation where the index is applied    |
-| Index attribute | Attribute where the index is applied   |
-| Index type      | B-tree, Hash, GiST or GIN              |
-| Clustering      | Clustering of the index                |
-| --------------- | -------------------------------------- |
-| Justification   | Justification for the proposed index   |
-| --------------- | -------------------------------------- |
-| SQL code                                                 |
+| Index reference | IDX03                                  |
+| Related queries | SELECT03                              |
+| Index relation  | product|
+| Index attribute | email|
+| Index type      | GiST|
+| Clustering      | No|
+| Justification   | To improve the performance of full text searches while searching for products; GiST because it's better for dynamic data.  |
+```sql
+CREATE INDEX search_idx ON product USING GIST (to_tsvector('english', name));
+```                                           
  
  
 ## 3. Triggers
  
-> User-defined functions and trigger procedures that add control structures to the SQL language or perform complex computations, are identified and described to be trusted by the database server. Every kind of function (SQL functions, Stored procedures, Trigger procedures) can take base types, composite types, or combinations of these as arguments (parameters). In addition, every kind of function can return a base type or a composite type. Functions can also be defined to return sets of base or composite values.
- 
+
+|||
+|--|--|
 | Trigger reference   | TRIGGER01                                                               |
-| Trigger description | Trigger description, including reference to the business rules involved |
-| ------------------- | ----------------------------------------------------------------------- |
-| SQL code                                                                                      |
+| Trigger description | One review per user |
+```sql
+CREATE FUNCTION review_product() RETURNS TRIGGER AS
+$BODY$
+BEGIN
+  IF EXISTS (SELECT * FROM review WHERE NEW.id_user = id_user AND NEW.id_product = id_product) THEN
+    RAISE EXCEPTION 'An user can only make one review per product';
+  END IF;
+  RETURN NEW;
+END
+$BODY$
+LANGUAGE plpgsql;
  
+CREATE TRIGGER review_product
+  BEFORE INSERT ON review
+ FOR EACH ROW
+    EXECUTE PROCEDURE review_product();
+ ```
+
+|||
+|--|--|
+| Trigger reference   | TRIGGER02                                                               |
+| Trigger description | Valid delivery date |
+```sql
+CREATE FUNCTION delivey_date() RETURNS TRIGGER AS
+$BODY$
+BEGIN
+  IF EXISTS (SELECT * FROM review WHERE NEW.delivery_date <= CURRENT_TIMESTAMP) THEN
+    RAISE EXCEPTION 'The delivery date must be after the actual date';
+  END IF;
+  RETURN NEW;
+END
+$BODY$
+LANGUAGE plpgsql;
  
+CREATE TRIGGER delivery_date
+  BEFORE INSERT ON “order”
+  FOR EACH ROW
+    EXECUTE PROCEDURE delivey_date();
+ ```
+
+|||
+|--|--|
+| Trigger reference   | TRIGGER03                                                             |
+| Trigger description | New featured product |
+```sql
+CREATE FUNCTION insert_single_featured_product() RETURNS TRIGGER AS
+$BODY$
+BEGIN
+  INSERT INTO single_featured_product (id_product, id_featured_product)
+SELECT NEW.id, date FROM featured_product WHERE NEW.id = featured_product.id;
+  RETURN NEW;
+END
+$BODY$
+LANGUAGE plpgsql;
+ 
+CREATE TRIGGER insert_single_featured_product
+  AFTER INSERT ON featured_product 
+  FOR EACH ROW
+    EXECUTE PROCEDURE insert_single_featured_product();
+ ```
+
+
 ## 4. Complete SQL Code
  
 > The database script must also include the SQL to populate a database with test data with an amount of tuples suitable for testing and with plausible values for the fields of the database.
