@@ -62,6 +62,28 @@ SELECT id, name, description, stock, price FROM product, model
 ORDER BY name LIMIT 30
 ```
 
+ |||
+| ----------------- | -------------------------------------- |
+| Query reference   | SELECT04                             |
+| Query description |  Featured products|
+| Query frequency   | hundreads per day                 |
+```sql
+SELECT product.id, product.name, product.description, product.stock, product.price, product.model_id
+  FROM product, single_featured_product
+  WHERE single_featured_product.id_product = product.id
+```
+
+ |||
+| ----------------- | -------------------------------------- |
+| Query reference   | SELECT05                             |
+| Query description |  Product history              |
+| Query frequency   | hundreads per day                 |
+```sql
+SELECT history_product.date, history_product.description, history_product.price
+  FROM product, single_history_product, history_product
+  WHERE single_history_product.id_history_product = history_product.id                   
+  AND product.id = single_history_product.id_product
+```
 
  
 ### 1.3. Frequent Updates
