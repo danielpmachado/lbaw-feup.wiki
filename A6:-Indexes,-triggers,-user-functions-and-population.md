@@ -212,7 +212,6 @@ DELETE FROM product
 | Index type      | Hash             |
 | Cardinality     | High |
 | Clustering      | No         |
-| --------------- | -------------------------------------- |
 | Justification   | Query SELECT01 has to be fast as it is executed many times; doesn't need range query support; cardinality is high because email is an unique key; it's not a good candidate for clustering.   |
 ```sql
 DELETE FROM product 
