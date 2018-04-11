@@ -8,20 +8,23 @@ A study of the predicted system load (database load), organized in subsections.
 > Estimate of tuples at each relation.
  
  
-| Relation reference | Relation Name | Order of magnitude        | Estimated growth |
-| ------------------ | ------------- | ------------------------- | ---------------- |
-| R01                | Table1        | units|dozens|hundreds|etc | order per time   |
-| R02                | Table2        | units|dozens|hundreds|etc | dozens per month |
-| R03                | Table3        | units|dozens|hundreds|etc | hundreds per day |
-| R04                | Table4        | units|dozens|hundreds|etc | no growth        |
-| R04                | Table4        | units|dozens|hundreds|etc | no growth        |
-| R04                | Table4        | units|dozens|hundreds|etc | no growth        |
-| R04                | Table4        | units|dozens|hundreds|etc | no growth        |
-| R04                | Table4        | units|dozens|hundreds|etc | no growth        |
-| R04                | Table4        | units|dozens|hundreds|etc | no growth        |
-| R04                | Table4        | units|dozens|hundreds|etc | no growth        |
-| R04                | Table4        | units|dozens|hundreds|etc | no growth        |
-| R04                | Table4        | units|dozens|hundreds|etc | no growth        |
+| Relation reference | Relation Name           | Order of magnitude        | Estimated growth |
+| ------------------ | ----------------------- | ------------------------- | ---------------- |
+| R01                | brand                   | thousands                 | units per year   |
+| R02                | favorite                | thousands                 | dozens per day   |
+| R03                | featured_product        | tens                      | dozens per month |
+| R04                | history_product         | thousands                 | dozens per month |
+| R05                | model                   | thousands                 | dozens per month |
+| R06                | order                   | thousands                 | dozens per day   |
+| R07                | payment                 | thousands                 | dozens per day   |
+| R08                | product                 | thousands                 | dozens per month |
+| R09                | product_category        | thousands                 | units per month  |
+| R10                | product_order           | thousands                 | dozens per day   |
+| R11                | review                  | thousands                 | dozens per day   |
+| R12                | single_category         | thousands                 | dozens per month |
+| R13                | single_featured_product | tens                      | dozens per month |
+| R14                | single_history_product  | thousands                 | dozens per month |
+| R15                | user                    | tens                      | units per day    |
 
  
 ### 1.2. Frequent Queries
@@ -29,10 +32,11 @@ A study of the predicted system load (database load), organized in subsections.
 > Most important queries (SELECT) and their frequency.
  
 | Query reference   | SELECT01                               |
+| ----------------- | -------------------------------------- |
 | Query description | One sentence describing the query goal |
 | Query frequency   | magnitude per time                     |
 | ----------------- | -------------------------------------- |
-| SQL code                                                   |
+
  
  
 ### 1.3. Frequent Updates
