@@ -5,7 +5,7 @@ A study of the predicted system load (database load), organized in subsections.
  
 ### 1.1. Tuple Estimation
  
-> Estimate of tuples at each relation.
+Estimate of tuples at each relation.
  
  
 | Relation reference | Relation Name           | Order of magnitude        | Estimated growth |
@@ -32,15 +32,37 @@ A study of the predicted system load (database load), organized in subsections.
 |||
 | ----------------- | -------------------------------------- |
 | Query reference   | SELECT01                               |
-| Query description | One sentence describing the query goal |
-| Query frequency   | magnitude per time                     |
+| Query description | User’s profile |
+| Query frequency   | hundreads per day                    |
 ```sql
 SELECT name, email, address, city 
   FROM "user" 
   WHERE "user".id = $userId;
 ```
 
- 
+|||
+| ----------------- | -------------------------------------- |
+| Query reference   | SELECT02                               |
+| Query description | My favorites |
+| Query frequency   | dozens per day                   |
+```sql
+SELECT product.id, product.name, product.description, product.stock, product.price, product.model_id
+  FROM product, favorite
+  WHERE favorite.id_user = $userId AND favorite.id_product = product.id;
+```
+
+ |||
+| ----------------- | -------------------------------------- |
+| Query reference   | SELECT03                             |
+| Query description |  Search|
+| Query frequency   | hundreads per day                 |
+```sql
+SELECT id, name, description, stock, price FROM product, model 
+  WHERE name LIKE %$search% AND product.model_id = $model.id
+ORDER BY name LIMIT 30
+```
+
+
  
 ### 1.3. Frequent Updates
  
