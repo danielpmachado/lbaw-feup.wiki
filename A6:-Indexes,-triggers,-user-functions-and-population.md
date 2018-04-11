@@ -46,7 +46,8 @@ SELECT name, email, address, city
 | Query description | My favorites |
 | Query frequency   | dozens per day                   |
 ```sql
-SELECT product.id, product.name, product.description, product.stock, product.price, product.model_id
+SELECT product.id, product.name, product.description, 
+       product.stock, product.price, product.model_id
   FROM product, favorite
   WHERE favorite.id_user = $userId AND favorite.id_product = product.id;
 ```
@@ -58,7 +59,8 @@ SELECT product.id, product.name, product.description, product.stock, product.pri
 | Query frequency   | hundreads per day                 |
 ```sql
 SELECT id, name, description, stock, price FROM product, model 
-  WHERE name LIKE %$search% AND product.model_id = $model.id
+  WHERE name LIKE %$search% 
+  AND product.model_id = $model.id
 ORDER BY name LIMIT 30
 ```
 
@@ -68,7 +70,8 @@ ORDER BY name LIMIT 30
 | Query description |  Featured products|
 | Query frequency   | hundreads per day                 |
 ```sql
-SELECT product.id, product.name, product.description, product.stock, product.price, product.model_id
+SELECT product.id, product.name, product.description, 
+       product.stock, product.price, product.model_id
   FROM product, single_featured_product
   WHERE single_featured_product.id_product = product.id
 ```
@@ -84,6 +87,19 @@ SELECT history_product.date, history_product.description, history_product.price
   WHERE single_history_product.id_history_product = history_product.id                   
   AND product.id = single_history_product.id_product
 ```
+
+ |||
+| ----------------- | -------------------------------------- |
+| Query reference   | SELECT06                             |
+| Query description | Order history             |
+| Query frequency   | hundreads per day                 |
+```sql
+SELECT order.status, order.address, order.contact, order.total_cost, 
+       order.payment_method, order.delivery_date, order.payment_date
+  FROM “user”, “order”
+  WHERE order.id_user = $userId  
+```
+
 
  
 ### 1.3. Frequent Updates
