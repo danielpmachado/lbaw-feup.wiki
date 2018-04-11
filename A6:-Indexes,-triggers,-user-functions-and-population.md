@@ -19,7 +19,10 @@ A study of the predicted system load (database load), organized in subsections.
 | R04                | Table4        | units|dozens|hundreds|etc | no growth        |
 | R04                | Table4        | units|dozens|hundreds|etc | no growth        |
 | R04                | Table4        | units|dozens|hundreds|etc | no growth        |
- 
+| R04                | Table4        | units|dozens|hundreds|etc | no growth        |
+| R04                | Table4        | units|dozens|hundreds|etc | no growth        |
+| R04                | Table4        | units|dozens|hundreds|etc | no growth        |
+
  
 ### 1.2. Frequent Queries
  
