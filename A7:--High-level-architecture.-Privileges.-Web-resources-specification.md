@@ -11,21 +11,40 @@ Overview of the web application to be implemented where modules are identified a
 |M03: Reviews and Wish list| Web resources associated with reviews and wish list, includes the following features: rate product, add, see and delete reviews, add and remove items from wishlist.|
 |M04: Purchases| Web resources associated with purchases, includes the following features: view purchase history, view cart, add product to cart and finalize purchase.|
 |M04: Purchases| Web resources associated with purchases, includes the following features: view purchase history, view cart, add product to cart and finalize purchase.|
-|M05: User Administration and Static Pages|Web resources associated with user management, includes the following features: view and search user, delete user accounts. Web resources with static content are associated with this module: home, about and faq.
+|M05: User Administration and Static Pages|Web resources associated with user management, includes the following features: view and search user, delete user accounts. Web resources with static content are associated with this module: home, about and faq.|
 
-|
+
 ## 2. Permissions
  
-> Define the permissions used by each module, necessary to access its data and features.
+Permissions to be used in the modules in order to establish the conditions of access to resources.
+
+| | | |
+|-|-|-|
+|PUB|Public| Group of users without any privileges|
+|USR|User| Authenticated user|
+|OWR|Owner| Authenticated user, can updated their profiles and make purchases|
+|ADM|Administrator| Group of administrators|
+
+
  
 ## 3. Modules
- 
-> Web resources organized by module
-> Document and describe the web resources associated with each module, indicating the URL, HTTP method, request parameters and response.
-> Follow the RESTful resource naming
-> At the end of this page is presented some usual descriptors to document the web resources.
- 
-### 3.1 Module 1
+  
+### Module M01: Authentication and Personal Profile
+
+Endpoints of Module Authentication and Personal Profile
+
+
+* R101: Login Action /login
+* R102: Logout Action /logout
+* R103: Register From /register
+* R104: Register Action /register
+* R105: View Profile /users/{id}
+* R106: Edit Profile Form /user/{id}/edit
+* R107: Edit Profile Action /users/edit/{id}
+* R108: Password Reset Form /password/reset
+* R109: Password Reset Action /password/reset
+* R110: Home Page
+
  
 ### 3.2 Module 2
  
