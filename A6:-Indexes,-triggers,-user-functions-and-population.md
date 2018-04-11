@@ -170,32 +170,53 @@ INSERT INTO review (id_user, id_product, "date", comment, score)
 
  |||
 | ----------------- | -------------------------------------- |
-| Query reference   | INSERT04                 |
-| Query description | Create a new brand     |
+| Query reference   | INSERT05                 |
+| Query description | Create a new favorite    |
 | Query frequency   | dozens per month               |
 ```sql
-INSERT INTO brand(name) 
-  VALUES ($name);
+INSERT INTO favorite (id_user, id_product, addition_date) 
+  VALUES ($id_user, $id_product, $addition_date);
 ```     
+
+ |||
+| ----------------- | -------------------------------------- |
+| Query reference   | DELETE01                 |
+| Query description | Delete a new review   |
+| Query frequency   | dozens per month               |
+```sql
+DELETE FROM review 
+  WHERE id = $id;
+```     
+
+ |||
+| ----------------- | -------------------------------------- |
+| Query reference   | DELETE02                 |
+| Query description | Delete a product |
+| Query frequency   | dozens per month               |
+```sql
+DELETE FROM product 
+  WHERE id = $id;
+```    
 
 
 ## 2. Proposed Indices
  
 ### 2.1. Performance Indices
- 
-> Indices proposed to improve performance of the identified queries.
+
  
 | Index reference | IDX01                                  |
-| Related queries | SELECT01, ...                          |
-| Index relation  | Relation where the index is applied    |
-| Index attribute | Attribute where the index is applied   |
-| Index type      | B-tree, Hash, GiST or GIN              |
-| Cardinality     | Attribute cardinality: low/medium/high |
-| Clustering      | Clustering of the index                |
+| Related queries | SELECT01                               |
+| Index relation  | user    |
+| Index attribute | email   |
+| Index type      | Hash             |
+| Cardinality     | High |
+| Clustering      | No         |
 | --------------- | -------------------------------------- |
-| Justification   | Justification for the proposed index   |
-| --------------- | -------------------------------------- |
-| SQL code                                                 |
+| Justification   | Query SELECT01 has to be fast as it is executed many times; doesn't need range query support; cardinality is high because email is an unique key; it's not a good candidate for clustering.   |
+```sql
+DELETE FROM product 
+  WHERE id = $id;
+```   
  
  
 ### 2.2. Full-text Search Indices 
