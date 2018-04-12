@@ -10,7 +10,6 @@ Overview of the web application to be implemented where modules are identified a
 |M02: Products|Web resources associated with catalog items, includes the following features: items list and search, view, edit and delete items.|
 |M03: Reviews and Wish list| Web resources associated with reviews and wish list, includes the following features: rate product, add, see and delete reviews, add and remove items from wishlist.|
 |M04: Purchases| Web resources associated with purchases, includes the following features: view purchase history, view cart, add product to cart and finalize purchase.|
-|M04: Purchases| Web resources associated with purchases, includes the following features: view purchase history, view cart, add product to cart and finalize purchase.|
 |M05: User Administration and Static Pages|Web resources associated with user management, includes the following features: view and search user, delete user accounts. Web resources with static content are associated with this module: home, about and faq.|
 
 
