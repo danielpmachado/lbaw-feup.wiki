@@ -16,7 +16,7 @@
  
 | Username | Password |
 | -------- | -------- |
-| admin    | password |
+| lbaw_admin    | 123456 |
  
 ### 2.2. User Credentials
  
